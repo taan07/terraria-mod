@@ -1,0 +1,7 @@
+bin/
+obj/
+work/
+
+.DS_Store
+*.log
+*.tmp

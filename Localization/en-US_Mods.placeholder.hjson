@@ -1,0 +1,7 @@
+Projectiles: {
+	AquaScepterCharge.DisplayName: Aqua Scepter Charge
+	AquaScepterPulse.DisplayName: Aqua Scepter Pulse
+	AquaScepterDroplet.DisplayName: Aqua Scepter Droplet
+	BulletCasingVisual.DisplayName: Bullet Casing Visual
+	GunMuzzleFlash.DisplayName: Gun Muzzle Flash
+}
