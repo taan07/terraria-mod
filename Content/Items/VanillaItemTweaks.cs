@@ -47,19 +47,24 @@ namespace placeholder.Content.Items
 				entity.crit = 12;
 			}
 
+			if (entity.type == ItemID.FlintlockPistol)
+			{
+				entity.SetNameOverride("Cheetah");
+			}
+
 			if (entity.type == ItemID.Musket)
 			{
-				entity.damage = 87;
+				entity.damage = 82;
 				entity.crit = 20;
-				entity.useTime = 98;
-				entity.useAnimation = 98;
-				entity.autoReuse = true;
+				entity.useTime = 96;
+				entity.useAnimation = 96;
+				entity.autoReuse = false;
 				entity.shootSpeed = 11f;
 			}
 
 			if (entity.type == ItemID.SniperRifle)
 			{
-				entity.shootSpeed *= 4f;
+				entity.shootSpeed = 30f;
 			}
 
 			if (entity.type == ItemID.BookofSkulls)
@@ -77,16 +82,6 @@ namespace placeholder.Content.Items
 			{
 				entity.autoReuse = true;
 			}
-		}
-
-		public override void UpdateInventory(Item item, Player player)
-		{
-			RemoveDeletedItem(item);
-		}
-
-		public override void PostUpdate(Item item)
-		{
-			RemoveDeletedItem(item);
 		}
 
 		public override void UseStyle(Item item, Player player, Rectangle heldItemFrame)
@@ -222,19 +217,6 @@ namespace placeholder.Content.Items
 		private static bool IsTabiDashAccessory(int itemType)
 		{
 			return itemType == ItemID.Tabi || itemType == ItemID.MasterNinjaGear;
-		}
-
-		private static bool IsDeletedItem(int itemType)
-		{
-			return itemType == ItemID.NightsEdge || itemType == ItemID.ManaFlower;
-		}
-
-		private static void RemoveDeletedItem(Item item)
-		{
-			if (IsDeletedItem(item.type))
-			{
-				item.TurnToAir();
-			}
 		}
 
 		private void ReplaceTooltip(List<TooltipLine> tooltips, string name, string text)
